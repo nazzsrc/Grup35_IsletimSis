@@ -1,0 +1,67 @@
+================ YAPILANDIRMA OZETI ================
+Calisma Suresi: 60 sn
+Tamponlar (1): A[5]
+Is Parcaciklari (14):
+  - P1     | URETICI      | -> A   | 50 ms
+  - P2     | URETICI      | -> A   | 50 ms
+  - P3     | URETICI      | -> A   | 50 ms
+  - P4     | URETICI      | -> A   | 50 ms
+  - C1     | TUKETICI     | A ->   | 10 ms
+  - C2     | TUKETICI     | A ->   | 10 ms
+  - C3     | TUKETICI     | A ->   | 10 ms
+  - C4     | TUKETICI     | A ->   | 10 ms
+  - C5     | TUKETICI     | A ->   | 10 ms
+  - C6     | TUKETICI     | A ->   | 10 ms
+  - C7     | TUKETICI     | A ->   | 10 ms
+  - C8     | TUKETICI     | A ->   | 10 ms
+  - C9     | TUKETICI     | A ->   | 10 ms
+  - C10    | TUKETICI     | A ->   | 10 ms
+====================================================
+[000.000s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp4_bottleneck.cfg, sure=60 sn, deadlock_modu=KAPALI)
+[000.000s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.000s] [BILGI   ] [P3    ] Uretici baslatildi (-> A, aralik: 50 ms)
+[000.000s] [BILGI   ] [P4    ] Uretici baslatildi (-> A, aralik: 50 ms)
+[000.000s] [BILGI   ] [C1    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C2    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C3    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C4    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C5    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C6    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C7    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C8    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C9    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C10   ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [P1    ] Uretici baslatildi (-> A, aralik: 50 ms)
+[000.000s] [BILGI   ] [P2    ] Uretici baslatildi (-> A, aralik: 50 ms)
+[060.092s] [BILGI   ] [SISTEM] Sure doldu, is parcaciklari sonlandiriliyor...
+
+==================== PERFORMANS RAPORU ====================
+Calisma Suresi            : 60.249 sn
+Toplam Uretilen Oge       : 4784
+Toplam Tuketilen Oge      : 4784
+Uretim Verimi (Throughput): 79.40 oge/sn
+Tuketim Verimi(Throughput): 79.40 oge/sn
+Ortalama Bekleme Suresi   : 49.297 ms (11213 olay)
+Toplam Bloke Suresi       : 552759.477 ms (6429 olay, ort: 85.979 ms)
+Toplam Kilit Alma         : 9568 (cekisme: 1635)
+Deadlock Sayisi           : 0 (0.00 olay/dk)
+CPU Kullanimi             : user=0.210s, sys=0.206s, toplam=0.416s (0.7%)
+
+--- Is Parcacigi Bazli Detaylar ---
+ID     ROL            URETIM  TUKETIM ORT.BEK(ms)    BLOKE(ms)   CEKISME
+P1     URETICI          1196        0       0.007        9.023       200
+P2     URETICI          1196        0       0.007        8.757       173
+P3     URETICI          1196        0       0.006        7.464       181
+P4     URETICI          1196        0       0.006        7.406       168
+C1     TUKETICI            0      599      75.305    54068.998       118
+C2     TUKETICI            0      599      75.938    54067.960       112
+C3     TUKETICI            0      599      76.912    54069.110       103
+C4     TUKETICI            0      450     103.053    55545.711        88
+C5     TUKETICI            0      598      75.322    54080.845       119
+C6     TUKETICI            0      448     106.651    55565.370        72
+C7     TUKETICI            0      452     101.510    55526.023        94
+C8     TUKETICI            0      447     104.075    55576.289        86
+C9     TUKETICI            0      292     159.202    57153.679        66
+C10    TUKETICI            0      300     160.317    57072.841        55
+===========================================================
+Ozet raporu kaydedildi: logs/exp4_summary.txt

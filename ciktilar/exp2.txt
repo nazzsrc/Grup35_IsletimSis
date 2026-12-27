@@ -1,0 +1,85 @@
+================ YAPILANDIRMA OZETI ================
+Calisma Suresi: 60 sn
+Tamponlar (1): A[20]
+Is Parcaciklari (20):
+  - P1     | URETICI      | -> A   | 10 ms
+  - P2     | URETICI      | -> A   | 10 ms
+  - P3     | URETICI      | -> A   | 10 ms
+  - P4     | URETICI      | -> A   | 10 ms
+  - P5     | URETICI      | -> A   | 10 ms
+  - P6     | URETICI      | -> A   | 10 ms
+  - P7     | URETICI      | -> A   | 10 ms
+  - P8     | URETICI      | -> A   | 10 ms
+  - P9     | URETICI      | -> A   | 10 ms
+  - P10    | URETICI      | -> A   | 10 ms
+  - C1     | TUKETICI     | A ->   | 10 ms
+  - C2     | TUKETICI     | A ->   | 10 ms
+  - C3     | TUKETICI     | A ->   | 10 ms
+  - C4     | TUKETICI     | A ->   | 10 ms
+  - C5     | TUKETICI     | A ->   | 10 ms
+  - C6     | TUKETICI     | A ->   | 10 ms
+  - C7     | TUKETICI     | A ->   | 10 ms
+  - C8     | TUKETICI     | A ->   | 10 ms
+  - C9     | TUKETICI     | A ->   | 10 ms
+  - C10    | TUKETICI     | A ->   | 10 ms
+====================================================
+[000.000s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp2_high_load.cfg, sure=60 sn, deadlock_modu=KAPALI)
+[000.000s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.000s] [BILGI   ] [P3    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P10   ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [C1    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C2    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C3    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C4    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C5    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C6    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C7    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C8    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C9    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C10   ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [P1    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P2    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P4    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P5    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P6    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P7    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.001s] [BILGI   ] [P8    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.001s] [BILGI   ] [P9    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[060.075s] [BILGI   ] [SISTEM] Sure doldu, is parcaciklari sonlandiriliyor...
+
+==================== PERFORMANS RAPORU ====================
+Calisma Suresi            : 60.239 sn
+Toplam Uretilen Oge       : 59090
+Toplam Tuketilen Oge      : 59090
+Uretim Verimi (Throughput): 980.92 oge/sn
+Tuketim Verimi(Throughput): 980.92 oge/sn
+Ortalama Bekleme Suresi   : 0.026 ms (141038 olay)
+Toplam Bloke Suresi       : 3649.490 ms (44720 olay, ort: 0.082 ms)
+Toplam Kilit Alma         : 118180 (cekisme: 22858)
+Deadlock Sayisi           : 0 (0.00 olay/dk)
+CPU Kullanimi             : user=0.822s, sys=1.185s, toplam=2.008s (3.3%)
+
+--- Is Parcacigi Bazli Detaylar ---
+ID     ROL            URETIM  TUKETIM ORT.BEK(ms)    BLOKE(ms)   CEKISME
+P1     URETICI          5909        0       0.016      113.339      1298
+P2     URETICI          5909        0       0.015      108.937      1300
+P3     URETICI          5909        0       0.016      113.525      1320
+P4     URETICI          5909        0       0.016      114.934      1318
+P5     URETICI          5909        0       0.016      111.188      1293
+P6     URETICI          5909        0       0.017      117.984      1341
+P7     URETICI          5909        0       0.016      115.287      1335
+P8     URETICI          5909        0       0.016      109.137      1259
+P9     URETICI          5909        0       0.015      107.862      1285
+P10    URETICI          5909        0       0.015      107.931      1255
+C1     TUKETICI            0     5909       0.036      250.663       989
+C2     TUKETICI            0     5909       0.037      251.257       996
+C3     TUKETICI            0     5909       0.036      249.415      1004
+C4     TUKETICI            0     5909       0.037      257.111      1003
+C5     TUKETICI            0     5909       0.037      251.874      1006
+C6     TUKETICI            0     5909       0.038      255.907       886
+C7     TUKETICI            0     5909       0.037      253.908      1006
+C8     TUKETICI            0     5909       0.036      248.224       998
+C9     TUKETICI            0     5909       0.037      255.176       975
+C10    TUKETICI            0     5909       0.037      255.831       991
+===========================================================
+Ozet raporu kaydedildi: logs/exp2_summary.txt

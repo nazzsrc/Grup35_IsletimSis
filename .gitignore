@@ -1,0 +1,6 @@
+# Derleme ciktilari depoya eklenmez
+*.o
+*.exe
+sim
+# Buyuk log dosyalari
+logs/*.log

@@ -1,0 +1,37 @@
+================ YAPILANDIRMA OZETI ================
+Calisma Suresi: 60 sn
+Tamponlar (1): A[6]
+Is Parcaciklari (4):
+  - P1     | URETICI      | -> A   | 10 ms
+  - P2     | URETICI      | -> A   | 10 ms
+  - C1     | TUKETICI     | A ->   | 10 ms
+  - C2     | TUKETICI     | A ->   | 10 ms
+====================================================
+[000.000s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp1_low_load.cfg, sure=60 sn, deadlock_modu=KAPALI)
+[000.000s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.000s] [BILGI   ] [P2    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P1    ] Uretici baslatildi (-> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [C1    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C2    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[060.074s] [BILGI   ] [SISTEM] Sure doldu, is parcaciklari sonlandiriliyor...
+
+==================== PERFORMANS RAPORU ====================
+Calisma Suresi            : 60.238 sn
+Toplam Uretilen Oge       : 11834
+Toplam Tuketilen Oge      : 11834
+Uretim Verimi (Throughput): 196.45 oge/sn
+Tuketim Verimi(Throughput): 196.45 oge/sn
+Ortalama Bekleme Suresi   : 0.007 ms (24313 olay)
+Toplam Bloke Suresi       : 158.857 ms (2980 olay, ort: 0.053 ms)
+Toplam Kilit Alma         : 23668 (cekisme: 645)
+Deadlock Sayisi           : 0 (0.00 olay/dk)
+CPU Kullanimi             : user=0.304s, sys=0.267s, toplam=0.570s (0.9%)
+
+--- Is Parcacigi Bazli Detaylar ---
+ID     ROL            URETIM  TUKETIM ORT.BEK(ms)    BLOKE(ms)   CEKISME
+P1     URETICI          5917        0       0.001        4.676       140
+P2     URETICI          5917        0       0.001        3.449       106
+C1     TUKETICI            0     5917       0.013       74.872       194
+C2     TUKETICI            0     5917       0.013       75.860       205
+===========================================================
+Ozet raporu kaydedildi: logs/exp1_summary.txt

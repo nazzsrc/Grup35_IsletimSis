@@ -1,0 +1,61 @@
+================ YAPILANDIRMA OZETI ================
+Calisma Suresi: 60 sn
+Tamponlar (2): A[5], B[5]
+Is Parcaciklari (12):
+  - P1     | URETICI      | -> A   | 100 ms
+  - P2     | URETICI      | -> A   | 100 ms
+  - C1     | DONUSTURUCU  | A -> B | 10 ms
+  - C2     | DONUSTURUCU  | A -> B | 10 ms
+  - C3     | DONUSTURUCU  | B -> A | 10 ms
+  - C4     | DONUSTURUCU  | B -> A | 10 ms
+  - C5     | DONUSTURUCU  | B -> A | 10 ms
+  - C6     | DONUSTURUCU  | B -> A | 10 ms
+  - C7     | DONUSTURUCU  | B -> A | 10 ms
+  - C8     | DONUSTURUCU  | B -> A | 10 ms
+  - C9     | TUKETICI     | A ->   | 10 ms
+  - C10    | TUKETICI     | A ->   | 10 ms
+====================================================
+[000.000s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp5_circular.cfg, sure=60 sn, deadlock_modu=KAPALI)
+[000.000s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.000s] [BILGI   ] [C1    ] Donusturucu baslatildi (A -> B, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [P1    ] Uretici baslatildi (-> A, aralik: 100 ms)
+[000.000s] [BILGI   ] [C8    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C9    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C10   ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [P2    ] Uretici baslatildi (-> A, aralik: 100 ms)
+[000.000s] [BILGI   ] [C2    ] Donusturucu baslatildi (A -> B, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C3    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C4    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C5    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C6    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.000s] [BILGI   ] [C7    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[060.114s] [BILGI   ] [SISTEM] Sure doldu, is parcaciklari sonlandiriliyor...
+
+==================== PERFORMANS RAPORU ====================
+Calisma Suresi            : 60.249 sn
+Toplam Uretilen Oge       : 3594
+Toplam Tuketilen Oge      : 3594
+Uretim Verimi (Throughput): 59.65 oge/sn
+Tuketim Verimi(Throughput): 59.65 oge/sn
+Ortalama Bekleme Suresi   : 76.117 ms (7423 olay)
+Toplam Bloke Suresi       : 565012.872 ms (3829 olay, ort: 147.561 ms)
+Toplam Kilit Alma         : 7188 (cekisme: 225)
+Deadlock Sayisi           : 0 (0.00 olay/dk)
+CPU Kullanimi             : user=0.169s, sys=0.158s, toplam=0.327s (0.5%)
+
+--- Is Parcacigi Bazli Detaylar ---
+ID     ROL            URETIM  TUKETIM ORT.BEK(ms)    BLOKE(ms)   CEKISME
+P1     URETICI           599        0       0.005        2.545        53
+P2     URETICI           599        0       0.005        2.803        63
+C1     DONUSTURUCU       599      599      43.458    54018.227        44
+C2     DONUSTURUCU       599      599      45.070    54038.440         0
+C3     DONUSTURUCU         0        0   60213.981    60213.981         0
+C4     DONUSTURUCU         0        0   60113.786    60113.786         0
+C5     DONUSTURUCU         0        0   60213.908    60213.908         0
+C6     DONUSTURUCU         0        0   60213.956    60213.956         0
+C7     DONUSTURUCU       599      599      45.082    54052.725         0
+C8     DONUSTURUCU       599      599      45.062    54029.038         0
+C9     TUKETICI            0      599      81.250    54030.953        65
+C10    TUKETICI            0      599      90.138    54082.509         0
+===========================================================
+Ozet raporu kaydedildi: logs/exp5_summary.txt

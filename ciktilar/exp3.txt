@@ -1,0 +1,56 @@
+================ YAPILANDIRMA OZETI ================
+Calisma Suresi: 60 sn
+Tamponlar (2): A[5], B[5]
+Is Parcaciklari (9):
+  - P1     | URETICI      | -> A   | 10 ms
+  - P2     | URETICI      | -> A   | 10 ms
+  - P3     | URETICI      | -> B   | 10 ms
+  - P4     | URETICI      | -> B   | 10 ms
+  - C1     | TUKETICI     | A ->   | 10 ms
+  - C2     | TUKETICI     | A ->   | 10 ms
+  - C3     | TUKETICI     | B ->   | 10 ms
+  - C4     | TUKETICI     | B ->   | 10 ms
+  - C5     | DONUSTURUCU  | B -> A | 10 ms
+====================================================
+[000.000s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp3_deadlock.cfg, sure=60 sn, deadlock_modu=ACIK)
+[000.000s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.000s] [BILGI   ] [P1    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, aralik: 10 ms)
+[000.000s] [BILGI   ] [P4    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [C1    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, sure: 10 ms)
+[000.000s] [BILGI   ] [C2    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, sure: 10 ms)
+[000.000s] [BILGI   ] [C3    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, sure: 10 ms)
+[000.000s] [BILGI   ] [P2    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, aralik: 10 ms)
+[000.000s] [BILGI   ] [P3    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, aralik: 10 ms)
+[000.000s] [BILGI   ] [C4    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, sure: 10 ms)
+[000.000s] [BILGI   ] [C5    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, sure: 10 ms)
+[000.200s] [DEADLOCK] [DEDEK ] KILITLENME TESPIT EDILDI (MUTEX DONGUSEL BEKLEME)! Dongu: C2 --[MUTEX:B]--> C1 --[MUTEX:A]--> C2
+[000.200s] [DEADLOCK] [DEDEK ] Bloke olmus is parcaciklari (9): P1(A:190ms) P2(B:190ms) P3(A:190ms) P4(B:190ms) C1(A:180ms) C2(B:180ms) C3(B:200ms) C4(A:200ms) C5(B:200ms) 
+[000.200s] [DEADLOCK] [DEDEK ] Kaynak cekismesi (bekleyen sayisi): A=4 B=5 
+[060.088s] [BILGI   ] [SISTEM] Sure doldu, is parcaciklari sonlandiriliyor...
+
+==================== PERFORMANS RAPORU ====================
+Calisma Suresi            : 60.262 sn
+Toplam Uretilen Oge       : 0
+Toplam Tuketilen Oge      : 0
+Uretim Verimi (Throughput): 0.00 oge/sn
+Tuketim Verimi(Throughput): 0.00 oge/sn
+Ortalama Bekleme Suresi   : 60248.051 ms (9 olay)
+Toplam Bloke Suresi       : 542232.461 ms (9 olay, ort: 60248.051 ms)
+Toplam Kilit Alma         : 2 (cekisme: 9)
+Deadlock Sayisi           : 1 (1.00 olay/dk)
+Ilk Deadlock Zamani       : 0.200 sn
+CPU Kullanimi             : user=0.012s, sys=0.053s, toplam=0.065s (0.1%)
+
+--- Is Parcacigi Bazli Detaylar ---
+ID     ROL            URETIM  TUKETIM ORT.BEK(ms)    BLOKE(ms)   CEKISME
+P1     URETICI             0        0   60245.777    60245.777         1
+P2     URETICI             0        0   60245.762    60245.762         1
+P3     URETICI             0        0   60245.686    60245.686         1
+P4     URETICI             0        0   60245.775    60245.775         1
+C1     TUKETICI            0        0   60241.203    60241.203         1
+C2     TUKETICI            0        0   60241.233    60241.233         1
+C3     TUKETICI            0        0   60255.705    60255.705         1
+C4     TUKETICI            0        0   60255.697    60255.697         1
+C5     DONUSTURUCU         0        0   60255.623    60255.623         1
+===========================================================
+Ozet raporu kaydedildi: logs/exp3_summary.txt
