@@ -1,0 +1,28 @@
+[000.002s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp3_deadlock.cfg, sure=60 sn, deadlock_modu=ACIK)
+[000.002s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.002s] [BILGI   ] [P1    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, aralik: 10 ms)
+[000.002s] [BILGI   ] [P2    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, aralik: 10 ms)
+[000.002s] [BILGI   ] [P3    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, aralik: 10 ms)
+[000.003s] [BILGI   ] [P4    ] Uretici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, aralik: 10 ms)
+[000.003s] [BILGI   ] [C1    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, sure: 10 ms)
+[000.003s] [KILIT   ] [C1    ] Tampon B kilidini aldi
+[000.003s] [BILGI   ] [C2    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, sure: 10 ms)
+[000.003s] [KILIT   ] [C2    ] Tampon A kilidini aldi
+[000.004s] [BILGI   ] [C3    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, sure: 10 ms)
+[000.004s] [BEKLEME ] [C3    ] Tampon B kilidi mesgul, bekleniyor
+[000.004s] [BILGI   ] [C4    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: A -> B, sure: 10 ms)
+[000.004s] [BEKLEME ] [C4    ] Tampon A kilidi mesgul, bekleniyor
+[000.004s] [BILGI   ] [C5    ] Tuketici baslatildi [DEADLOCK MODU] (kilit sirasi: B -> A, sure: 10 ms)
+[000.005s] [BEKLEME ] [C5    ] Tampon B kilidi mesgul, bekleniyor
+[000.012s] [BEKLEME ] [P2    ] Tampon B kilidi mesgul, bekleniyor
+[000.012s] [BEKLEME ] [P1    ] Tampon A kilidi mesgul, bekleniyor
+[000.013s] [BEKLEME ] [P3    ] Tampon A kilidi mesgul, bekleniyor
+[000.013s] [BEKLEME ] [P4    ] Tampon B kilidi mesgul, bekleniyor
+[000.023s] [BEKLEME ] [C1    ] Tampon A kilidi mesgul, bekleniyor
+[000.024s] [BEKLEME ] [C2    ] Tampon B kilidi mesgul, bekleniyor
+[000.202s] [DEADLOCK] [DEDEK ] KILITLENME TESPIT EDILDI (MUTEX DONGUSEL BEKLEME)! Dongu: C2 --[MUTEX:B]--> C1 --[MUTEX:A]--> C2
+[000.202s] [DEADLOCK] [DEDEK ] Bloke olmus is parcaciklari (9): P1(A:190ms) P2(B:190ms) P3(A:189ms) P4(B:189ms) C1(A:179ms) C2(B:179ms) C3(B:198ms) C4(A:198ms) C5(B:198ms) 
+[000.203s] [DEADLOCK] [DEDEK ] Kaynak cekismesi (bekleyen sayisi): A=4 B=5 
+[060.091s] [BILGI   ] [SISTEM] Sure doldu, is parcaciklari sonlandiriliyor...
+[060.263s] [KILIT   ] [C1    ] Tampon B kilidini birakti
+[060.263s] [KILIT   ] [C2    ] Tampon A kilidini birakti

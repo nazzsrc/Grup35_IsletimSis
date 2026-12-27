@@ -1,0 +1,150 @@
+[000.002s] [BILGI   ] [SISTEM] Simulasyon baslatildi (dosya=configs/exp5_circular.cfg, sure=60 sn, deadlock_modu=KAPALI)
+[000.003s] [BILGI   ] [DEDEK ] Kilitlenme izleme is parcacigi baslatildi (periyot: 200 ms, esik: 300 ms)
+[000.003s] [BILGI   ] [P1    ] Uretici baslatildi (-> A, aralik: 100 ms)
+[000.003s] [BILGI   ] [P2    ] Uretici baslatildi (-> A, aralik: 100 ms)
+[000.003s] [BILGI   ] [C1    ] Donusturucu baslatildi (A -> B, islem suresi: 10 ms)
+[000.003s] [BILGI   ] [C2    ] Donusturucu baslatildi (A -> B, islem suresi: 10 ms)
+[000.003s] [BILGI   ] [C3    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.003s] [BILGI   ] [C6    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.003s] [BILGI   ] [C5    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.004s] [BILGI   ] [C4    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.004s] [BILGI   ] [C7    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.004s] [BILGI   ] [C8    ] Donusturucu baslatildi (B -> A, islem suresi: 10 ms)
+[000.005s] [BILGI   ] [C9    ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.005s] [BILGI   ] [C10   ] Tuketici baslatildi (A ->, islem suresi: 10 ms)
+[000.103s] [KILIT   ] [P1    ] Tampon A kilidini aldi
+[000.103s] [KILIT   ] [P1    ] Tampon A kilidini birakti
+[000.103s] [URETIM  ] [P1    ] Oge=100001 -> Tampon A eklendi (doluluk: 1/5)
+[000.103s] [KILIT   ] [P2    ] Tampon A kilidini aldi
+[000.103s] [KILIT   ] [P2    ] Tampon A kilidini birakti
+[000.103s] [URETIM  ] [P2    ] Oge=200001 -> Tampon A eklendi (doluluk: 2/5)
+[000.104s] [BEKLEME ] [C6    ] Tampon B bos, veri bekleniyor
+[000.104s] [BEKLEME ] [C5    ] Tampon B bos, veri bekleniyor
+[000.104s] [BEKLEME ] [C4    ] Tampon B bos, veri bekleniyor
+[000.104s] [KILIT   ] [C2    ] Tampon A kilidini aldi
+[000.104s] [KILIT   ] [C2    ] Tampon A kilidini birakti
+[000.104s] [TUKETIM ] [C2    ] Oge=100001 <- Tampon A alindi ve silindi (doluluk: 1/5)
+[000.104s] [BEKLEME ] [C1    ] Tampon A kilidi mesgul, bekleniyor
+[000.104s] [KILIT   ] [C1    ] Tampon A kilidini aldi
+[000.104s] [KILIT   ] [C1    ] Tampon A kilidini birakti
+[000.104s] [TUKETIM ] [C1    ] Oge=200001 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.104s] [BEKLEME ] [C3    ] Tampon B bos, veri bekleniyor
+[000.104s] [BEKLEME ] [C7    ] Tampon B bos, veri bekleniyor
+[000.105s] [BEKLEME ] [C8    ] Tampon B bos, veri bekleniyor
+[000.105s] [BEKLEME ] [C9    ] Tampon A bos, veri bekleniyor
+[000.105s] [BEKLEME ] [C10   ] Tampon A bos, veri bekleniyor
+[000.114s] [KILIT   ] [C2    ] Tampon B kilidini aldi
+[000.115s] [KILIT   ] [C2    ] Tampon B kilidini birakti
+[000.115s] [URETIM  ] [C2    ] Oge=100002 -> Tampon B eklendi [donusturuldu] (doluluk: 1/5)
+[000.115s] [BEKLEME ] [C1    ] Tampon B kilidi mesgul, bekleniyor
+[000.115s] [KILIT   ] [C1    ] Tampon B kilidini aldi
+[000.115s] [KILIT   ] [C1    ] Tampon B kilidini birakti
+[000.115s] [KILIT   ] [C6    ] Tampon B kilidini aldi
+[000.115s] [KILIT   ] [C6    ] Tampon B kilidini birakti
+[000.115s] [TUKETIM ] [C6    ] Oge=100002 <- Tampon B alindi ve silindi (doluluk: 1/5)
+[000.115s] [URETIM  ] [C1    ] Oge=200002 -> Tampon B eklendi [donusturuldu] (doluluk: 2/5)
+[000.115s] [KILIT   ] [C5    ] Tampon B kilidini aldi
+[000.115s] [KILIT   ] [C5    ] Tampon B kilidini birakti
+[000.115s] [TUKETIM ] [C5    ] Oge=200002 <- Tampon B alindi ve silindi (doluluk: 0/5)
+[000.125s] [KILIT   ] [C6    ] Tampon A kilidini aldi
+[000.125s] [KILIT   ] [C6    ] Tampon A kilidini birakti
+[000.125s] [URETIM  ] [C6    ] Oge=100003 -> Tampon A eklendi [donusturuldu] (doluluk: 1/5)
+[000.125s] [KILIT   ] [C5    ] Tampon A kilidini aldi
+[000.125s] [KILIT   ] [C5    ] Tampon A kilidini birakti
+[000.125s] [URETIM  ] [C5    ] Oge=200003 -> Tampon A eklendi [donusturuldu] (doluluk: 2/5)
+[000.126s] [KILIT   ] [C10   ] Tampon A kilidini aldi
+[000.126s] [KILIT   ] [C10   ] Tampon A kilidini birakti
+[000.126s] [TUKETIM ] [C10   ] Oge=100003 <- Tampon A alindi ve silindi (doluluk: 1/5)
+[000.126s] [BEKLEME ] [C9    ] Tampon A kilidi mesgul, bekleniyor
+[000.126s] [KILIT   ] [C9    ] Tampon A kilidini aldi
+[000.126s] [KILIT   ] [C9    ] Tampon A kilidini birakti
+[000.126s] [TUKETIM ] [C9    ] Oge=200003 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.203s] [KILIT   ] [P1    ] Tampon A kilidini aldi
+[000.203s] [KILIT   ] [P1    ] Tampon A kilidini birakti
+[000.203s] [URETIM  ] [P1    ] Oge=100002 -> Tampon A eklendi (doluluk: 1/5)
+[000.203s] [KILIT   ] [C2    ] Tampon A kilidini aldi
+[000.203s] [KILIT   ] [C2    ] Tampon A kilidini birakti
+[000.203s] [TUKETIM ] [C2    ] Oge=100002 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.204s] [KILIT   ] [P2    ] Tampon A kilidini aldi
+[000.204s] [KILIT   ] [P2    ] Tampon A kilidini birakti
+[000.204s] [URETIM  ] [P2    ] Oge=200002 -> Tampon A eklendi (doluluk: 1/5)
+[000.204s] [KILIT   ] [C1    ] Tampon A kilidini aldi
+[000.204s] [KILIT   ] [C1    ] Tampon A kilidini birakti
+[000.204s] [TUKETIM ] [C1    ] Oge=200002 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.214s] [KILIT   ] [C2    ] Tampon B kilidini aldi
+[000.214s] [KILIT   ] [C2    ] Tampon B kilidini birakti
+[000.214s] [URETIM  ] [C2    ] Oge=100003 -> Tampon B eklendi [donusturuldu] (doluluk: 1/5)
+[000.215s] [BEKLEME ] [C1    ] Tampon B kilidi mesgul, bekleniyor
+[000.215s] [KILIT   ] [C1    ] Tampon B kilidini aldi
+[000.215s] [KILIT   ] [C1    ] Tampon B kilidini birakti
+[000.215s] [URETIM  ] [C1    ] Oge=200003 -> Tampon B eklendi [donusturuldu] (doluluk: 2/5)
+[000.215s] [KILIT   ] [C6    ] Tampon B kilidini aldi
+[000.215s] [KILIT   ] [C6    ] Tampon B kilidini birakti
+[000.215s] [TUKETIM ] [C6    ] Oge=100003 <- Tampon B alindi ve silindi (doluluk: 1/5)
+[000.215s] [KILIT   ] [C5    ] Tampon B kilidini aldi
+[000.215s] [KILIT   ] [C5    ] Tampon B kilidini birakti
+[000.215s] [TUKETIM ] [C5    ] Oge=200003 <- Tampon B alindi ve silindi (doluluk: 0/5)
+[000.225s] [KILIT   ] [C6    ] Tampon A kilidini aldi
+[000.225s] [KILIT   ] [C6    ] Tampon A kilidini birakti
+[000.225s] [URETIM  ] [C6    ] Oge=100004 -> Tampon A eklendi [donusturuldu] (doluluk: 1/5)
+[000.225s] [KILIT   ] [C5    ] Tampon A kilidini aldi
+[000.226s] [KILIT   ] [C5    ] Tampon A kilidini birakti
+[000.226s] [URETIM  ] [C5    ] Oge=200004 -> Tampon A eklendi [donusturuldu] (doluluk: 2/5)
+[000.226s] [BEKLEME ] [C10   ] Tampon A kilidi mesgul, bekleniyor
+[000.226s] [KILIT   ] [C10   ] Tampon A kilidini aldi
+[000.226s] [KILIT   ] [C10   ] Tampon A kilidini birakti
+[000.226s] [TUKETIM ] [C10   ] Oge=100004 <- Tampon A alindi ve silindi (doluluk: 1/5)
+[000.226s] [KILIT   ] [C9    ] Tampon A kilidini aldi
+[000.226s] [KILIT   ] [C9    ] Tampon A kilidini birakti
+[000.226s] [TUKETIM ] [C9    ] Oge=200004 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.303s] [KILIT   ] [P1    ] Tampon A kilidini aldi
+[000.303s] [KILIT   ] [P1    ] Tampon A kilidini birakti
+[000.303s] [URETIM  ] [P1    ] Oge=100003 -> Tampon A eklendi (doluluk: 1/5)
+[000.303s] [KILIT   ] [C2    ] Tampon A kilidini aldi
+[000.303s] [KILIT   ] [C2    ] Tampon A kilidini birakti
+[000.303s] [TUKETIM ] [C2    ] Oge=100003 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.304s] [KILIT   ] [P2    ] Tampon A kilidini aldi
+[000.305s] [KILIT   ] [P2    ] Tampon A kilidini birakti
+[000.305s] [URETIM  ] [P2    ] Oge=200003 -> Tampon A eklendi (doluluk: 1/5)
+[000.305s] [KILIT   ] [C1    ] Tampon A kilidini aldi
+[000.305s] [KILIT   ] [C1    ] Tampon A kilidini birakti
+[000.305s] [TUKETIM ] [C1    ] Oge=200003 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.313s] [KILIT   ] [C2    ] Tampon B kilidini aldi
+[000.313s] [KILIT   ] [C2    ] Tampon B kilidini birakti
+[000.314s] [URETIM  ] [C2    ] Oge=100004 -> Tampon B eklendi [donusturuldu] (doluluk: 1/5)
+[000.314s] [KILIT   ] [C6    ] Tampon B kilidini aldi
+[000.314s] [KILIT   ] [C6    ] Tampon B kilidini birakti
+[000.314s] [TUKETIM ] [C6    ] Oge=100004 <- Tampon B alindi ve silindi (doluluk: 0/5)
+[000.315s] [KILIT   ] [C1    ] Tampon B kilidini aldi
+[000.315s] [KILIT   ] [C1    ] Tampon B kilidini birakti
+[000.315s] [URETIM  ] [C1    ] Oge=200004 -> Tampon B eklendi [donusturuldu] (doluluk: 1/5)
+[000.315s] [KILIT   ] [C5    ] Tampon B kilidini aldi
+[000.315s] [KILIT   ] [C5    ] Tampon B kilidini birakti
+[000.315s] [TUKETIM ] [C5    ] Oge=200004 <- Tampon B alindi ve silindi (doluluk: 0/5)
+[000.324s] [KILIT   ] [C6    ] Tampon A kilidini aldi
+[000.324s] [KILIT   ] [C6    ] Tampon A kilidini birakti
+[000.324s] [URETIM  ] [C6    ] Oge=100005 -> Tampon A eklendi [donusturuldu] (doluluk: 1/5)
+[000.324s] [KILIT   ] [C10   ] Tampon A kilidini aldi
+[000.324s] [KILIT   ] [C10   ] Tampon A kilidini birakti
+[000.324s] [TUKETIM ] [C10   ] Oge=100005 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.325s] [KILIT   ] [C5    ] Tampon A kilidini aldi
+[000.325s] [KILIT   ] [C5    ] Tampon A kilidini birakti
+[000.325s] [URETIM  ] [C5    ] Oge=200005 -> Tampon A eklendi [donusturuldu] (doluluk: 1/5)
+[000.326s] [KILIT   ] [C9    ] Tampon A kilidini aldi
+[000.326s] [KILIT   ] [C9    ] Tampon A kilidini birakti
+[000.326s] [TUKETIM ] [C9    ] Oge=200005 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.403s] [KILIT   ] [P1    ] Tampon A kilidini aldi
+[000.403s] [KILIT   ] [P1    ] Tampon A kilidini birakti
+[000.404s] [URETIM  ] [P1    ] Oge=100004 -> Tampon A eklendi (doluluk: 1/5)
+[000.404s] [KILIT   ] [C2    ] Tampon A kilidini aldi
+[000.404s] [KILIT   ] [C2    ] Tampon A kilidini birakti
+[000.404s] [TUKETIM ] [C2    ] Oge=100004 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.405s] [KILIT   ] [P2    ] Tampon A kilidini aldi
+[000.405s] [KILIT   ] [P2    ] Tampon A kilidini birakti
+[000.405s] [URETIM  ] [P2    ] Oge=200004 -> Tampon A eklendi (doluluk: 1/5)
+[000.405s] [KILIT   ] [C1    ] Tampon A kilidini aldi
+[000.405s] [KILIT   ] [C1    ] Tampon A kilidini birakti
+[000.405s] [TUKETIM ] [C1    ] Oge=200004 <- Tampon A alindi ve silindi (doluluk: 0/5)
+[000.414s] [KILIT   ] [C2    ] Tampon B kilidini aldi
+[000.414s] [KILIT   ] [C2    ] Tampon B kilidini birakti
+[000.414s] [URETIM  ] [C2    ] Oge=100005 -> Tampon B eklendi [donusturuldu] (doluluk: 1/5)
