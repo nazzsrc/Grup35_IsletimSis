@@ -314,84 +314,55 @@ static void analyze_once(DeadlockTracker *dt) {
     }
 
     /* 2. Seviye: Tampon-Akış Döngüsel Bekleme (Deney 5: A->B ve B->A bağımlılığı)
-     * Yanlış pozitifleri önlemek için yalnızca ilgili tamponda aktif (takılmamış)
-     * üretici/tüketici kalmadığında bekleme kenarı eklenir. */
+     * Semafor beklemesinde iş parçacığını uygun taraftaki HERHANGİ BİR iş
+     * parçacığı uyandırabilir. Bu yüzden tek bir döngü bulmak yetmez: önce
+     * ilerleyebilecek olanlar elenir, geriye kalanlar kilitlenmiştir. */
     memset(adj, 0, sizeof(adj));
     double thr_ms = (double)dt->stall_threshold_ms;
-    for (int u = 0; u < n; u++) {
-        if (snap[u].wait_type == WAIT_NONE || snap[u].wait_buf_idx < 0) {
-            continue;
-        }
-        double wait_ms = (now_ns > snap[u].wait_start_ns)
-                             ? ns_to_ms(now_ns - snap[u].wait_start_ns)
-                             : 0.0;
-        if (wait_ms < thr_ms) {
-            continue;
-        }
+    bool stuck[MAX_THREADS] = {false};
 
+    /* Aday: eşikten uzun süredir dolu/boş tampon bekleyen iş parçacığı */
+    for (int u = 0; u < n; u++) {
+        bool buf_wait = snap[u].wait_type == WAIT_BUF_EMPTY_SLOT ||
+                        snap[u].wait_type == WAIT_BUF_FULL_SLOT;
+        stuck[u] = buf_wait && snap[u].wait_buf_idx >= 0 &&
+                   now_ns > snap[u].wait_start_ns &&
+                   ns_to_ms(now_ns - snap[u].wait_start_ns) >= thr_ms;
+    }
+
+    /* Kurtarıcılarından en az biri ilerleyebilen adayı ele; değişiklik
+     * kalmayana kadar tekrarla */
+    bool changed = true;
+    while (changed) {
+        changed = false;
+        for (int u = 0; u < n; u++) {
+            if (!stuck[u]) {
+                continue;
+            }
+            int b = snap[u].wait_buf_idx;
+            bool need_consumer = snap[u].wait_type == WAIT_BUF_EMPTY_SLOT;
+            for (int v = 0; v < n; v++) {
+                int side = need_consumer ? snap[v].in_buf_idx : snap[v].out_buf_idx;
+                if (side == b && !stuck[v]) {
+                    stuck[u] = false;
+                    changed = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    /* Kalanlar arasında bekleme kenarlarını kur ve döngüyü bul */
+    for (int u = 0; u < n; u++) {
+        if (!stuck[u]) {
+            continue;
+        }
         int b = snap[u].wait_buf_idx;
-        if (snap[u].wait_type == WAIT_BUF_EMPTY_SLOT) {
-            /* Tampon b dolu -> b'yi boşaltabilecek takılmamış tüketici varsa deadlock değildir */
-            bool has_active_consumer = false;
-            for (int v = 0; v < n; v++) {
-                if (v == u || snap[v].in_buf_idx != b) {
-                    continue;
-                }
-                double vw = (snap[v].wait_type != WAIT_NONE && now_ns > snap[v].wait_start_ns)
-                                ? ns_to_ms(now_ns - snap[v].wait_start_ns)
-                                : 0.0;
-                if (snap[v].wait_type == WAIT_NONE || vw < thr_ms) {
-                    has_active_consumer = true;
-                    break;
-                }
-            }
-            if (has_active_consumer) {
-                continue;
-            }
-            for (int v = 0; v < n; v++) {
-                if (v == u) {
-                    continue;
-                }
-                if (snap[v].in_buf_idx == b && snap[v].wait_type != WAIT_NONE) {
-                    double vw = (now_ns > snap[v].wait_start_ns)
-                                    ? ns_to_ms(now_ns - snap[v].wait_start_ns)
-                                    : 0.0;
-                    if (vw >= thr_ms) {
-                        adj[u][v] = true;
-                    }
-                }
-            }
-        } else if (snap[u].wait_type == WAIT_BUF_FULL_SLOT) {
-            /* Tampon b boş -> b'yi besleyebilecek takılmamış üretici/dönüştürücü varsa
-             * bu bir kilitlenme değil, yavaş üretici kaynaklı beklemedir (starvation). */
-            bool has_active_producer = false;
-            for (int v = 0; v < n; v++) {
-                if (v == u || snap[v].out_buf_idx != b) {
-                    continue;
-                }
-                double vw = (snap[v].wait_type != WAIT_NONE && now_ns > snap[v].wait_start_ns)
-                                ? ns_to_ms(now_ns - snap[v].wait_start_ns)
-                                : 0.0;
-                if (snap[v].wait_type == WAIT_NONE || vw < thr_ms) {
-                    has_active_producer = true;
-                    break;
-                }
-            }
-            if (has_active_producer) {
-                continue;
-            }
-            for (int v = 0; v < n; v++) {
-                if (v == u) {
-                    continue;
-                }
-                if (snap[v].out_buf_idx == b && snap[v].wait_type != WAIT_NONE) {
-                    double vw = (now_ns > snap[v].wait_start_ns)
-                                    ? ns_to_ms(now_ns - snap[v].wait_start_ns)
-                                    : 0.0;
-                    if (vw >= thr_ms) {
-                        adj[u][v] = true;
-                    }
-                }
+        bool need_consumer = snap[u].wait_type == WAIT_BUF_EMPTY_SLOT;
+        for (int v = 0; v < n; v++) {
+            int side = need_consumer ? snap[v].in_buf_idx : snap[v].out_buf_idx;
+            if (side == b && stuck[v]) {
+                adj[u][v] = true;
             }
         }
     }
